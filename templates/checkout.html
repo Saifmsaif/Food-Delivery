@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FoodFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodFlow</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/cart" class="cart-link">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="checkout-container">
+        <h1>Checkout</h1>
+        
+        <div class="checkout-grid">
+            <div class="checkout-form">
+                <h2>Delivery Information</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address *</label>
+                        <textarea id="address" name="address" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Place Order</button>
+                </form>
+            </div>
+
+            <div class="checkout-summary">
+                <h2>Order Summary</h2>
+                <div class="items-list">
+                    {% for item in cart_items %}
+                    <div class="summary-item">
+                        <span>{{ item.image }} {{ item.name }} x{{ item.quantity }}</span>
+                        <span>${{ "%.2f" | format(item.price * item.quantity) }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <hr>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <strong>${{ "%.2f" | format(total) }}</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery:</span>
+                    <strong>$4.99</strong>
+                </div>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <strong>${{ "%.2f" | format(total + 4.99) }}</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FoodFlow. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value
+            };
+
+            fetch('/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = `/order-status/${data.order_id}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

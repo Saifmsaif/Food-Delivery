@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFlow - Fast Food Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodFlow</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/cart" class="cart-link">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to FoodFlow</h1>
+            <p>Fastest Food Delivery in Your City</p>
+            <a href="/menu" class="btn-primary">Order Now</a>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <h3>Fast Delivery</h3>
+            <p>30 minutes or less guaranteed</p>
+        </div>
+        <div class="feature">
+            <span class="feature-icon">💰</span>
+            <h3>Great Prices</h3>
+            <p>Best value for money</p>
+        </div>
+        <div class="feature">
+            <span class="feature-icon">📍</span>
+            <h3>Track Order</h3>
+            <p>Real-time order tracking</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FoodFlow. All rights reserved.</p>
+    </footer>
+</body>
+</html>

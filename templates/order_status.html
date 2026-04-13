@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status - FoodFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodFlow</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/cart" class="cart-link">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="order-status-container">
+        {% if order %}
+        <div class="order-success">
+            <div class="success-icon">✅</div>
+            <h1>Order Confirmed!</h1>
+            <p class="order-id">Order ID: #{{ order.id }}</p>
+            
+            <div class="order-details">
+                <div class="detail-section">
+                    <h3>Delivery To:</h3>
+                    <p><strong>{{ order.customer }}</strong></p>
+                    <p>{{ order.address }}</p>
+                    <p>📞 {{ order.phone }}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Order Items:</h3>
+                    {% for item in order.items %}
+                    <p>{{ item.image }} {{ item.name }} x{{ item.quantity }} - ${{ "%.2f" | format(item.price * item.quantity) }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="detail-section">
+                    <h3>Order Total: ${{ "%.2f" | format(order.total + 4.99) }}</h3>
+                    <p class="status">📍 {{ order.status }}</p>
+                    <p class="timestamp">{{ order.timestamp }}</p>
+                </div>
+            </div>
+
+            <div class="order-tracking">
+                <h3>Estimated Delivery</h3>
+                <p class="delivery-time">⏱️ 25-30 minutes</p>
+            </div>
+
+            <a href="/" class="btn-primary">Back to Home</a>
+        </div>
+        {% else %}
+        <div class="order-not-found">
+            <h1>Order Not Found</h1>
+            <p>We couldn't find your order. Please check the order ID.</p>
+            <a href="/" class="btn-primary">Back to Home</a>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FoodFlow. All rights reserved.</p>
+    </footer>
+</body>
+</html>

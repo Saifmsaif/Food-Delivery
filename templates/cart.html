@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - FoodFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodFlow</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/cart" class="cart-link">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="cart-container">
+        <h1>Shopping Cart</h1>
+        
+        {% if cart_items %}
+        <div class="cart-items">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.image }} {{ item.name }}</td>
+                        <td>${{ "%.2f" | format(item.price) }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ "%.2f" | format(item.price * item.quantity) }}</td>
+                        <td><button class="btn-remove" onclick="removeFromCart({{ item.id }})">Remove</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <p class="summary-line"><span>Subtotal:</span> <strong>${{ "%.2f" | format(total) }}</strong></p>
+            <p class="summary-line"><span>Delivery:</span> <strong>$4.99</strong></p>
+            <p class="summary-line total"><span>Total:</span> <strong>${{ "%.2f" | format(total + 4.99) }}</strong></p>
+            <a href="/checkout" class="btn-primary btn-checkout">Proceed to Checkout</a>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <p>Your cart is empty</p>
+            <a href="/menu" class="btn-primary">Continue Shopping</a>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FoodFlow. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function removeFromCart(itemId) {
+            fetch('/api/remove-from-cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    item_id: itemId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - FoodFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🍔 FoodFlow</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/cart" class="cart-link">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="menu-container">
+        <h1>Our Menu</h1>
+        
+        {% for category, items in menu.items() %}
+        <div class="menu-section">
+            <h2>{{ category | replace('_', ' ') | title }}</h2>
+            <div class="menu-grid">
+                {% for item in items %}
+                <div class="menu-item">
+                    <div class="item-emoji">{{ item.image }}</div>
+                    <h3>{{ item.name }}</h3>
+                    <p class="item-description">{{ item.description }}</p>
+                    <div class="item-footer">
+                        <span class="price">${{ "%.2f" | format(item.price) }}</span>
+                        <button class="btn-add" onclick="addToCart({{ item.id }}, '{{ item.name }}')">Add</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FoodFlow. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function addToCart(itemId, itemName) {
+            fetch('/api/add-to-cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    item_id: itemId,
+                    quantity: 1
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
